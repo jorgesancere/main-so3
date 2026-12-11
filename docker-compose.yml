@@ -95,5 +95,14 @@ services:
     ports:
       - "${PORT_ORQ}:${PORT_ORQ}"
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    restart: unless-stopped
+    ports:
+      - "${PORT_FRONTEND}:80"
+
 volumes:
   mongo-data:
